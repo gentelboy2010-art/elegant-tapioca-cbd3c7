@@ -43,16 +43,20 @@
   .login-stage {
     position: fixed; inset: 0;
     width: 100vw; height: 100vh;
-    display: grid; place-items: center; padding: 24px;
+    display: grid; place-items: start center; padding: 8vh 24px 24px;
     overflow: auto;
     z-index: 9999;
     background:
-      radial-gradient(1400px 800px at 85% -10%, rgba(201,169,97,.18), transparent 60%),
-      radial-gradient(1100px 700px at 0% 110%, rgba(201,169,97,.10), transparent 60%),
-      radial-gradient(800px 500px at 50% 50%, rgba(20,48,109,.4), transparent 70%),
+      radial-gradient(1200px 700px at 25% 20%, rgba(201,169,97,.18), transparent 60%),
+      radial-gradient(900px 600px at 80% 90%, rgba(201,169,97,.10), transparent 60%),
+      radial-gradient(700px 500px at 50% 50%, rgba(20,48,109,.4), transparent 70%),
       linear-gradient(135deg, #0a1a3f 0%, #061030 60%, #04081f 100%);
     transition: opacity .35s ease;
   }
+  /* Hide the hero panel (no page behind the login card) */
+  .login-hero { display: none !important; }
+  /* The login-form-pane wrapper is now transparent and unconstrained */
+  .login-form-pane { display: contents !important; }
   /* Subtle animated stars/glints in the background */
   .login-stage::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -130,7 +134,111 @@
     font-weight: 700; font-size: 16px; transition: .2s; letter-spacing: .2px;
   }
   .btn-primary:hover { background: var(--navy-2); transform: translateY(-1px); box-shadow: 0 12px 24px -10px rgba(10,26,63,.45); }
-  .login-divider {
+  
+  .login-divider { margin: 12px 0 10px !important; font-size: 11px !important; }
+  .btn-guest { height: 42px !important; font-size: 13px !important; }
+  .footer-note { margin-top: 14px !important; font-size: 11px !important; }
+  /* Hero section more compact */
+  .login-hero {
+    position: relative;
+    background:
+      radial-gradient(900px 500px at 30% 20%, rgba(201,169,97,.18), transparent 60%),
+      radial-gradient(700px 600px at 80% 80%, rgba(201,169,97,.08), transparent 60%),
+      linear-gradient(135deg, var(--navy) 0%, #061030 100%);
+    color: #fff;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 70px;
+    overflow: hidden;
+  }
+  .login-hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(201,169,97,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,97,.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000, transparent 75%);
+  }
+  .login-hero::after{
+    content:""; position:absolute;
+    bottom:-150px; right:-150px;
+    width:500px; height:500px; border-radius:50%;
+    background: radial-gradient(circle, rgba(201,169,97,.15), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-size: 12px; font-weight: 700;
+    color: var(--gold); letter-spacing: 4px;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .hero-eyebrow::before{
+    content:""; width: 32px; height: 2px;
+    background: var(--gold); display: inline-block;
+  }
+  .hero-title{
+    font-size: 42px; font-weight: 800;
+    line-height: 1.15; margin-bottom: 18px;
+    color: #fff; position: relative; z-index: 1;
+  }
+  .hero-title .gold-accent{ color: var(--gold); }
+  .hero-subtitle{
+    font-size: 16px; color: rgba(255,255,255,.78);
+    line-height: 1.7; max-width: 480px;
+    margin-bottom: 36px;
+    position: relative; z-index: 1;
+  }
+  .hero-features{
+    display: flex; flex-direction: column; gap: 14px;
+    position: relative; z-index: 1;
+    max-width: 460px;
+  }
+  .hero-feature{
+    display: flex; align-items: center; gap: 14px;
+    color: rgba(255,255,255,.85); font-size: 14px; font-weight: 500;
+  }
+  .hero-feature-icon{
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(201,169,97,.15);
+    border: 1px solid rgba(201,169,97,.3);
+    color: var(--gold);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .hero-footer{
+    position: absolute; bottom: 30px; left: 70px; right: 70px;
+    color: rgba(255,255,255,.45); font-size: 12px; font-weight: 500;
+    z-index: 1;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* RIGHT: login form panel — slightly raised so all buttons fit comfortably */
+  .login-form-pane{
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 8vh 24px 40px;
+    background: transparent;
+    overflow-y: auto;
+  }
+
+  /* Responsive: stack on smaller screens */
+  @media (max-width: 920px) {
+    .login-stage { grid-template-columns: 1fr; }
+    .login-hero {
+      padding: 30px 28px 24px;
+      min-height: auto;
+    }
+    .hero-title { font-size: 28px; }
+    .hero-subtitle { font-size: 14px; margin-bottom: 18px; }
+    .hero-features { display: none; }
+    .hero-footer { position: static; margin-top: 18px; padding: 0; }
+    .login-form-pane { padding: 30px 24px; }
+  }
+  @media (max-width: 480px) {
+    .login-hero { padding: 24px 20px 18px; }
+    .hero-eyebrow { font-size: 10px; letter-spacing: 2px; }
+    .hero-title { font-size: 22px; }
+  }
+
+    .login-divider {
     display: flex; align-items: center; gap: 12px;
     margin: 18px 0 14px;
     color: var(--muted); font-size: 12px; font-weight: 600;
@@ -286,20 +394,7 @@
   body.guest-mode #view-map {
     display: none !important;
   }
-  /* Style a guest indicator at the top */
-  body.guest-mode .topbar::before {
-    content: "وضع الزائر — تقديم بلاغ صيانة فقط";
-    position: absolute; top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    background: rgba(201,169,97,.18);
-    color: var(--gold);
-    padding: 4px 14px;
-    border-radius: 16px;
-    font-size: 11px; font-weight: 700;
-    border: 1px solid rgba(201,169,97,.4);
-    pointer-events: none;
-    white-space: nowrap;
-  }
+  /* Guest indicator badge removed */
   /* Make the entry view take full width comfortably */
   body.guest-mode #view-entry {
     max-width: 900px;
@@ -328,6 +423,128 @@
     50%     { box-shadow: 0 0 0 5px transparent; opacity: 0.6; }
   }
   body.guest-mode .cloud-status { display: none; }
+
+  /* Center detail — daily/monthly filter bar */
+  .cd-filter-bar {
+    display: flex; gap: 6px;
+    margin: 12px 0;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .cd-filter-btn {
+    flex: 1;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 12px; font-weight: 700;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .cd-filter-btn:hover { background: rgba(10,26,63,.05); color: var(--ink); }
+  .cd-filter-btn.on {
+    background: var(--navy); color: #fff;
+    box-shadow: 0 3px 10px -3px rgba(10,26,63,.4);
+  }
+
+  /* Center detail — orders list */
+  .cd-orders-list {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-left: 4px;
+  }
+  .cd-orders-list::-webkit-scrollbar { width: 5px; }
+  .cd-orders-list::-webkit-scrollbar-thumb { background: rgba(10,26,63,.2); border-radius: 3px; }
+  .cd-order-card {
+    background: #fff;
+    border: 1px solid #e6e8ef;
+    border-right: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    transition: .15s;
+  }
+  .cd-order-card:hover {
+    box-shadow: 0 6px 16px -4px rgba(10,26,63,.15);
+    transform: translateY(-1px);
+  }
+  .cd-order-head {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .cd-order-id {
+    font-family: 'Courier New', monospace;
+    font-size: 11px; font-weight: 800;
+    color: var(--gold);
+    background: rgba(201,169,97,.1);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .cd-pending-tag {
+    font-size: 9.5px; font-weight: 800;
+    background: #fff3d3;
+    color: #b8804a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(184,128,74,.25);
+  }
+  .cd-guest-tag {
+    font-size: 9.5px; font-weight: 800;
+    background: #e8d9a8;
+    color: #8a6f33;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .cd-order-status {
+    margin-right: auto;
+    font-size: 10.5px;
+  }
+  .cd-order-desc {
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+  .cd-order-meta {
+    display: flex; gap: 5px;
+    font-size: 11px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .cd-order-time {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .cd-actions {
+    display: flex; gap: 5px;
+    flex-wrap: wrap;
+    border-top: 1px dashed #e6e8ef;
+    padding-top: 7px;
+    margin-top: 4px;
+  }
+  .cd-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 9px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 11px; font-weight: 700;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .cd-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+  .cd-btn.cd-approve { background: rgba(24,165,114,.18); color: #18a572; font-weight: 800; }
+  .cd-btn.cd-start    { background: rgba(59,111,212,.15); color: #3b6fd4; }
+  .cd-btn.cd-complete { background: rgba(24,165,114,.15); color: #18a572; }
+  .cd-btn.cd-cancel   { background: rgba(217,78,78,.10); color: #d94e4e; }
+  .cd-btn.cd-edit     { background: rgba(201,169,97,.18); color: #8a6f33; }
+  .cd-btn.cd-delete   { background: rgba(217,78,78,.10); color: #d94e4e; }
 
   /* ===================== APP SHELL ===================== */
   .app { display: none; min-height: 100vh; transition: opacity .35s ease; }
@@ -1806,7 +2023,7 @@ try { localStorage.removeItem('rop_session'); } catch(e) {}
           <div class="panel-h">
             <div>
               <div class="gold-stripe"></div>
-              <h3>إدخال أمر صيانة جديد</h3>
+              <h3>إدخال بلاغ جديد</h3>
               <div class="sub">عبئ البيانات وستظهر مباشرة في الإحصائيات</div>
             </div>
           </div>
@@ -2626,7 +2843,7 @@ function nextOrderId() {
 function resetForm() {
   editingId = null;
   const isGuest = currentUser && currentUser.isGuest === true;
-  document.getElementById('saveBtnText').textContent = isGuest ? 'تقديم البلاغ' : 'حفظ أمر الصيانة';
+  document.getElementById('saveBtnText').textContent = isGuest ? 'تقديم البلاغ' : 'حفظ البلاغ';
   document.getElementById('f_id').value = nextOrderId();
   ['f_reporter','f_description'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('f_status').value = 'جديد';
@@ -2662,11 +2879,18 @@ function saveOrder() {
       return el ? (el.value || '') : '';
     };
 
-    // Auto-generate WO id if none yet
+    // ID generation:
+    //  - Guest submissions get a TEMP "REQ-XXXX" id (request, not approved yet)
+    //  - Admin/employee submissions or edits get the official "WO-YYYY-XXXX" work order id
     let woId = get('f_id').trim();
     if (!woId) {
-      try { woId = (typeof nextOrderId === 'function') ? nextOrderId() : ('WO-' + String((state.counter || 0) + 1).padStart(4,'0')); }
-      catch(e) { woId = 'WO-' + Date.now().toString().slice(-6); }
+      if (isGuest) {
+        // Temporary request id — will be converted to WO when admin approves
+        woId = 'REQ-' + String((state.counter || 0) + 1).padStart(4,'0');
+      } else {
+        try { woId = (typeof nextOrderId === 'function') ? nextOrderId() : ('WO-' + String((state.counter || 0) + 1).padStart(4,'0')); }
+        catch(e) { woId = 'WO-' + Date.now().toString().slice(-6); }
+      }
     }
 
     const order = {
@@ -2715,7 +2939,16 @@ function saveOrder() {
     try { resetForm(); } catch(e) { console.warn('resetForm failed:', e); }
 
     if (isGuest) {
-      showGuestThankYou(order.id);
+      // Auto-clear form for next submission (no thank-you screen)
+      try {
+        const fids = ['f_reporter', 'f_description'];
+        fids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+        const sel = ['f_center', 'f_type', 'f_priority'];
+        sel.forEach(id => { const el = document.getElementById(id); if (el && el.options.length > 0) el.selectedIndex = 0; });
+        // Focus reporter field for the next entry
+        const r = document.getElementById('f_reporter');
+        if (r) setTimeout(() => r.focus(), 100);
+      } catch(e) {}
     }
   } catch (err) {
     console.error('saveOrder error:', err);
@@ -3426,62 +3659,194 @@ function setMapMode(mode) {
 
 function selectCenter(center) {
   selectedCenter = center;
+  // Default filter: today
+  if (typeof window._cdFilter === 'undefined') window._cdFilter = 'today';
+  renderCenterDetail(center);
   const coords = CENTER_COORDS[center];
-  const orders = state.orders.filter(o => o.center === center);
+  if (mapInstance && coords) {
+    mapInstance.setView([coords.lat, coords.lng], 11, { animate: true });
+  }
+}
+
+function renderCenterDetail(center) {
+  const coords = CENTER_COORDS[center];
+  if (!coords) return;
+  const filterMode = window._cdFilter || 'today';
+  const allCenterOrders = state.orders.filter(o => o.center === center);
+
+  // Apply time filter
+  const today = new Date();
+  const todayStr = today.toDateString();
+  const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+
+  let orders = allCenterOrders;
+  if (filterMode === 'today') {
+    orders = allCenterOrders.filter(o => {
+      const ts = o.createdAt || o.receivedAt || o.dateTime;
+      try { return ts && new Date(ts).toDateString() === todayStr; } catch(e) { return false; }
+    });
+  } else if (filterMode === 'month') {
+    orders = allCenterOrders.filter(o => {
+      const ts = o.createdAt || o.receivedAt || o.dateTime;
+      try { return ts && new Date(ts) >= monthStart; } catch(e) { return false; }
+    });
+  }
+
   const total = orders.length;
   const completed = orders.filter(o => o.status === 'منجز').length;
   const inProgress = orders.filter(o => o.status === 'قيد التنفيذ').length;
   const isNew = orders.filter(o => o.status === 'جديد').length;
-  const overdue = orders.filter(o => o.status === 'متأخر').length;
-  const urgent = orders.filter(o => o.priority === 'عاجلة' && o.status !== 'منجز').length;
+  const cancelled = orders.filter(o => o.status === 'ملغي').length;
+  const urgent = orders.filter(o => o.priority === 'عاجلة' && o.status !== 'منجز' && o.status !== 'ملغي').length;
   const completionPct = total ? Math.round((completed / total) * 100) : 0;
 
-  const recent = [...orders]
-    .sort((a,b) => new Date(b.receivedAt) - new Date(a.receivedAt))
-    .slice(0, 6);
+  // Sort newest first
+  const sorted = [...orders].sort((a,b) =>
+    new Date(b.createdAt || b.receivedAt || 0) - new Date(a.createdAt || a.receivedAt || 0)
+  );
 
-  const recentHtml = recent.length === 0
-    ? '<div style="text-align:center; padding:20px; color:var(--muted); font-size:12px;">لا توجد بلاغات بعد</div>'
-    : recent.map(o => {
-        const pColor = PRIORITY_COLORS[o.priority];
+  const isAdmin = currentUser && currentUser.isAdmin;
+  const canEdit = currentUser && !currentUser.isGuest;
+
+  const ordersHtml = sorted.length === 0
+    ? `<div style="text-align:center; padding:24px; color:var(--muted); font-size:13px;">
+         لا توجد بلاغات في ${filterMode === 'today' ? 'اليوم' : filterMode === 'month' ? 'هذا الشهر' : 'هذا المركز'}
+       </div>`
+    : sorted.map(o => {
+        const pColor = (typeof PRIORITY_COLORS !== 'undefined' && PRIORITY_COLORS[o.priority]) || '#888';
+        const isGuestOrder = o.submittedBy === 'زائر';
+        const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString('ar', { dateStyle: 'short', timeStyle: 'short' }) : '';
+        const actionsHtml = canEdit ? `
+          <div class="cd-actions">
+            ${o.status === 'جديد' && o.id && o.id.startsWith('REQ-') ? `<button class="cd-btn cd-approve" onclick="orderAction('${o.id}','approve')" title="اعتماد البلاغ وإصدار رقم أمر صيانة"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> اعتماد</button>` : ''}
+            ${o.status === 'جديد' && (!o.id || !o.id.startsWith('REQ-')) ? `<button class="cd-btn cd-start" onclick="orderAction('${o.id}','start')" title="بدء التنفيذ"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polygon points="5 3 19 12 5 21 5 3"/></svg> بدء</button>` : ''}
+            ${o.status === 'قيد التنفيذ' ? `<button class="cd-btn cd-complete" onclick="orderAction('${o.id}','complete')" title="إنجاز"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> إنجاز</button>` : ''}
+            ${(o.status !== 'منجز' && o.status !== 'ملغي') ? `<button class="cd-btn cd-cancel" onclick="orderAction('${o.id}','cancel')" title="إلغاء البلاغ"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> إلغاء</button>` : ''}
+            <button class="cd-btn cd-edit" onclick="orderAction('${o.id}','edit')" title="تعديل البلاغ"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> تعديل</button>
+            ${isAdmin ? `<button class="cd-btn cd-delete" onclick="orderAction('${o.id}','delete')" title="حذف"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>` : ''}
+          </div>` : '';
         return `
-          <div class="center-recent-item" style="border-color:${pColor};" onclick="viewOrder('${o.id}')">
-            <div class="id">${o.id}</div>
-            <div class="title">${o.description}</div>
-            <div class="meta">
+          <div class="cd-order-card" style="border-right-color:${pColor};">
+            <div class="cd-order-head">
+              <span class="cd-order-id">${o.id}</span>
+              ${isGuestOrder ? '<span class="cd-guest-tag">زائر</span>' : ''}
+              ${o.id && o.id.startsWith('REQ-') ? '<span class="cd-pending-tag">بانتظار الاعتماد</span>' : ''}
+              <span class="cd-order-status pill ${(typeof STATUS_PILL !== 'undefined' && STATUS_PILL[o.status]) || ''}">${o.status}</span>
+            </div>
+            <div class="cd-order-desc">${o.description || '—'}</div>
+            <div class="cd-order-meta">
               <span><b style="color:${pColor};">●</b> ${o.priority}</span>
               <span>•</span>
-              <span>${o.type}</span>
-              <span>•</span>
-              <span class="pill ${STATUS_PILL[o.status]}" style="padding:1px 8px;">${o.status}</span>
+              <span>${o.type || '—'}</span>
+              ${o.employee ? `<span>•</span><span>👤 ${o.employee}</span>` : ''}
+              ${o.reporter ? `<span>•</span><span>📞 ${o.reporter}</span>` : ''}
             </div>
+            <div class="cd-order-time">${dateStr}</div>
+            ${actionsHtml}
           </div>`;
       }).join('');
 
   document.getElementById('centerDetail').innerHTML = `
     <div class="center-hero">
       <h2>${center}</h2>
-      <div class="desc">${coords.desc}</div>
+      <div class="desc">${coords.desc || ''}</div>
       <div class="coord">📍 ${coords.lat.toFixed(4)}°N, ${coords.lng.toFixed(4)}°E</div>
     </div>
+
+    <div class="cd-filter-bar">
+      <button class="cd-filter-btn ${filterMode==='today'?'on':''}" onclick="setCdFilter('today')">اليوم</button>
+      <button class="cd-filter-btn ${filterMode==='month'?'on':''}" onclick="setCdFilter('month')">الشهر</button>
+      <button class="cd-filter-btn ${filterMode==='all'?'on':''}" onclick="setCdFilter('all')">الكل</button>
+    </div>
+
     <div class="center-mini-kpis">
-      <div class="center-mini-kpi"><div class="num">${total}</div><div class="lbl">إجمالي البلاغات</div></div>
+      <div class="center-mini-kpi"><div class="num">${total}</div><div class="lbl">الإجمالي</div></div>
       <div class="center-mini-kpi good"><div class="num">${completed}</div><div class="lbl">منجزة (${completionPct}%)</div></div>
       <div class="center-mini-kpi warn"><div class="num">${inProgress}</div><div class="lbl">قيد التنفيذ</div></div>
-      <div class="center-mini-kpi bad"><div class="num">${urgent}</div><div class="lbl">عاجلة مفتوحة</div></div>
+      <div class="center-mini-kpi bad"><div class="num">${urgent}</div><div class="lbl">عاجلة</div></div>
     </div>
     <div style="background: var(--bg); padding: 10px 12px; border-radius: 10px; font-size: 12px; display: flex; justify-content: space-between; margin-bottom: 10px;">
       <span>🆕 جديدة: <b>${isNew}</b></span>
-      <span>⏱ متأخّرة: <b style="color:${overdue>0?'var(--bad)':'var(--ink)'};">${overdue}</b></span>
+      ${cancelled > 0 ? `<span>🚫 ملغية: <b>${cancelled}</b></span>` : ''}
     </div>
-    <div class="center-list-title">آخر البلاغات في ${center}</div>
-    <div class="center-recent-list">${recentHtml}</div>
-  `;
 
-  // Pan map to selected center
-  if (mapInstance && coords) {
-    mapInstance.setView([coords.lat, coords.lng], 11, { animate: true });
+    <div class="center-list-title">${filterMode==='today'?'بلاغات اليوم':filterMode==='month'?'بلاغات الشهر':'كل البلاغات'} (${sorted.length})</div>
+    <div class="cd-orders-list">${ordersHtml}</div>
+  `;
+}
+
+function setCdFilter(mode) {
+  window._cdFilter = mode;
+  if (selectedCenter) renderCenterDetail(selectedCenter);
+}
+
+function orderAction(id, action) {
+  const idx = state.orders.findIndex(o => o.id === id);
+  if (idx < 0) { toast('البلاغ غير موجود'); return; }
+  const order = state.orders[idx];
+
+  if (action === 'start') {
+    // If this is a guest REQUEST that hasn't been approved yet, issue the official WO number now
+    if (order.id && order.id.startsWith('REQ-')) {
+      const oldId = order.id;
+      try { order.id = (typeof nextOrderId === 'function') ? nextOrderId() : ('WO-' + new Date().getFullYear() + '-' + String((state.counter || 0) + 1).padStart(4,'0')); }
+      catch(e) { order.id = 'WO-' + Date.now().toString().slice(-6); }
+      order.approvedAt = new Date().toISOString();
+      order.approvedBy = currentUser ? currentUser.name : '';
+      toast('✓ تم اعتماد البلاغ — رقم أمر الصيانة: ' + order.id, 'success');
+    } else {
+      toast('✓ تم بدء تنفيذ البلاغ ' + order.id, 'success');
+    }
+    order.status = 'قيد التنفيذ';
+    order.startedAt = new Date().toISOString();
+  } else if (action === 'complete') {
+    order.status = 'منجز';
+    order.completedAt = new Date().toISOString();
+    toast('✓ تم إنجاز البلاغ ' + id, 'success');
+  } else if (action === 'cancel') {
+    if (!confirm('هل أنت متأكد من إلغاء البلاغ ' + id + '؟')) return;
+    order.status = 'ملغي';
+    order.cancelledAt = new Date().toISOString();
+    toast('تم إلغاء البلاغ ' + id);
+  } else if (action === 'delete') {
+    if (!confirm('هل تريد حذف البلاغ ' + id + ' نهائياً؟')) return;
+    state.orders.splice(idx, 1);
+    toast('تم حذف البلاغ ' + id);
+  } else if (action === 'approve') {
+    // Issue official WO number for a guest request (without starting yet)
+    if (order.id && order.id.startsWith('REQ-')) {
+      try { order.id = (typeof nextOrderId === 'function') ? nextOrderId() : ('WO-' + new Date().getFullYear() + '-' + String((state.counter || 0) + 1).padStart(4,'0')); }
+      catch(e) { order.id = 'WO-' + Date.now().toString().slice(-6); }
+      order.approvedAt = new Date().toISOString();
+      order.approvedBy = currentUser ? currentUser.name : '';
+      toast('✓ تم اعتماد البلاغ — رقم أمر الصيانة: ' + order.id, 'success');
+    }
+  } else if (action === 'edit') {
+    // Switch to entry view in edit mode
+    editingId = id;
+    switchView('entry');
+    setTimeout(() => {
+      const set = (fid, val) => { const el = document.getElementById(fid); if (el && val !== undefined && val !== null) el.value = val; };
+      set('f_id', order.id);
+      set('f_reporter', order.reporter || '');
+      set('f_center', order.center || '');
+      set('f_type', order.type || '');
+      set('f_priority', order.priority || '');
+      set('f_employee', order.employee || '');
+      set('f_description', order.description || '');
+      set('f_status', order.status || 'جديد');
+      if (order.receivedAt)  { try { set('f_received', new Date(order.receivedAt).toISOString().slice(0,16)); } catch(e){} }
+      if (order.startedAt)   { try { set('f_started', new Date(order.startedAt).toISOString().slice(0,16)); } catch(e){} }
+      if (order.completedAt) { try { set('f_completed', new Date(order.completedAt).toISOString().slice(0,16)); } catch(e){} }
+      const sb = document.getElementById('saveBtnText');
+      if (sb) sb.textContent = 'تحديث البلاغ';
+    }, 100);
+    return;
   }
+
+  saveState();
+  refreshAll();
+  if (selectedCenter) renderCenterDetail(selectedCenter);
 }
 
 function renderCenterRanking() {
@@ -3810,7 +4175,7 @@ const VIEW_TITLES = {
   reports:   ['بلاغات الصيانة — مباشر', 'الرئيسية / إدارة البلاغات الفعّالة'],
   dashboard: ['لوحة التحكم والإحصائيات', 'الرئيسية / الإحصاءات والأداء العام'],
   map:       ['خريطة المراكز التفاعلية', 'الرئيسية / التوزيع الجغرافي'],
-  entry:     ['إدخال أمر صيانة',   'الرئيسية / إدخال البيانات'],
+  entry:     ['إدخال بلاغ جديد',   'الرئيسية / إدخال البيانات'],
   orders:    ['سجل أوامر العمل',    'الرئيسية / السجلات']
 };
 
@@ -3992,7 +4357,7 @@ function applyGuestMode() {
   const nameEl = document.querySelector('.user-name, #currentUserName');
   if (nameEl) nameEl.textContent = 'مستخدم زائر';
   const roleEl = document.querySelector('.user-role, #currentUserRole');
-  if (roleEl) roleEl.textContent = 'زائر — تقديم بلاغ صيانة فقط';
+  if (roleEl) roleEl.textContent = '';
 
   // Restrict entry form for guests
   const guestVisible = ['f_reporter', 'f_center', 'f_type', 'f_priority', 'f_description'];
